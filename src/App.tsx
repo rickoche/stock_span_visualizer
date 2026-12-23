@@ -13,7 +13,7 @@ type Pair = {
 }
 
 function App() {
-  const priceInputRef = useRef(null);
+  const priceInputRef = useRef<HTMLInputElement>(null);
   const [dayCount, setDayCount] = useState(1);
   const [prices, setPrices] = useState<Price[]>([]);
   const [stack, setStack] = useState<Stack<Pair>>(new Stack<Pair>());
@@ -22,12 +22,12 @@ function App() {
     console.log(prices)
   }, [prices])
 
-  const addPrice = (e) => {
+  const addPrice = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     const form = e.currentTarget;
     const formData = new FormData(form);
-    const priceValue = formData.get("price");
-    const value = +priceValue.toString();
+    const priceValue = formData.get("price")!.toString();
+    const value = Number(priceValue);
     const price: Price = {
       id: crypto.randomUUID(),
       value: value
@@ -42,8 +42,8 @@ function App() {
       }
       stack.push(pair);
     } else {
-      while (!stack.isEmpty() && stack.peek().price.value <= value) {
-        count += stack.pop().day;
+      while (!stack.isEmpty() && stack.peek()!.price.value <= value) {
+        count += stack.pop()!.day;
       }
 
       stack.push({
@@ -59,11 +59,13 @@ function App() {
   }
 
   const handleReset = () => {
-    priceInputRef.current.value = "";
+    if (priceInputRef.current) {
+      priceInputRef.current.value = "";
+    }
     setDayCount(1);
     setPrices([]);
     setStack(new Stack<Pair>());
-  }
+  };
 
   return (
     <div className="max-w-xs mx-auto">
