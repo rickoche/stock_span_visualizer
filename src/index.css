@@ -1,0 +1,29 @@
+@import "tailwindcss";
+
+:root {
+  --bg-color: #ffffff;
+  --text-color: #18181b;
+  --border-color: #e4e4e7;
+}
+
+/* Automatic OS fallback if no manual choice is set */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-color: #121212;
+    --text-color: #e4e4e7;
+    --border-color: #27272a;
+  }
+}
+
+/* Manual dark mode override */
+:root[data-theme="dark"] {
+  --bg-color: #121212;
+  --text-color: #e4e4e7;
+  --border-color: #27272a;
+}
+
+body {
+  background-color: var(--bg-color);
+  color: var(--text-color);
+  font-size: 1rem;
+}
