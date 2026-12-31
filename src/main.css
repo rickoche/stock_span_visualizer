@@ -1,4 +1,5 @@
-@import "tailwindcss";
+@import 'tailwindcss';
+@plugin "daisyui";
 
 :root {
   --bg-color: #ffffff;
@@ -8,16 +9,16 @@
 
 /* Automatic OS fallback if no manual choice is set */
 @media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg-color: #121212;
+  :root:not([data-theme='light']) {
+    --bg-color: #05070f;
     --text-color: #e4e4e7;
     --border-color: #27272a;
   }
 }
 
 /* Manual dark mode override */
-:root[data-theme="dark"] {
-  --bg-color: #121212;
+:root[data-theme='dark'] {
+  --bg-color: #05070f;
   --text-color: #e4e4e7;
   --border-color: #27272a;
 }
